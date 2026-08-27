@@ -37,6 +37,39 @@ class Board:
         for light in toggle_light_offsets:
             self.state[y + light[1]][x + light[0]] ^= 1
 
+    def key_handlling(self):
+        if event.key == pygame.K_r:
+            self.__init__(self.height, self.width)
+        if event.key == pygame.K_1:
+            self.__init__(1, 1)
+        if event.key == pygame.K_2:
+            self.__init__(2, 2)
+        if event.key == pygame.K_3:
+            self.__init__(3, 3)
+        if event.key == pygame.K_4:
+            self.__init__(4, 4)
+        if event.key == pygame.K_5:
+            self.__init__(5, 5)
+        if event.key == pygame.K_6:
+            self.__init__(6, 6)
+        if event.key == pygame.K_7:
+            self.__init__(7, 7)
+        if event.key == pygame.K_8:
+            self.__init__(8, 8)
+        if event.key == pygame.K_9:
+            self.__init__(9, 9)
+        if event.key == pygame.K_0:
+            self.__init__(10, 10)
+        if event.key == pygame.K_MINUS:
+            if self.height <= 1 or self.width <= 1:
+                self.__init__(1, 1)
+                return
+            self.__init__(self.height - 1, self.width - 1)
+        if event.key == pygame.K_PLUS or event.key == pygame.K_EQUALS:
+            if self.height >= 20 or self.width >= 20:
+                self.__init__(20, 20)
+                return
+            self.__init__(self.height + 1, self.width + 1)
 
 
 board = Board(3, 3)
@@ -46,35 +79,12 @@ while running:
             running = False
 
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_r:
-                board = Board(board.height, board.width)
-            if event.key == pygame.K_1:
-                board = Board(1, 1)
-            if event.key == pygame.K_2:
-                board = Board(2, 2)
-            if event.key == pygame.K_3:
-                board = Board(3, 3)
-            if event.key == pygame.K_4:
-                board = Board(4, 4)
-            if event.key == pygame.K_5:
-                board = Board(5, 5)
-            if event.key == pygame.K_6:
-                board = Board(6, 6)
-            if event.key == pygame.K_7:
-                board = Board(7, 7)
-            if event.key == pygame.K_8:
-                board = Board(8, 8)
-            if event.key == pygame.K_9:
-                board = Board(9, 9)
-            if event.key == pygame.K_0:
-                board = Board(10, 10)
+            board.key_handlling()
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             mouse_position = pygame.mouse.get_pos()
             light_position = (int(mouse_position[0] // (WIDTH / board.width)), int(mouse_position[1] // (HEIGHT / board.height)))
             board.toggle(light_position[0], light_position[1])
-
-    screen.fill("grey")
 
     board.display()
 
